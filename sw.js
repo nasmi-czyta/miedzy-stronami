@@ -1,4 +1,4 @@
-const CACHE='miedzy-stronami-pwa-v24.3-recovery';
+const CACHE='miedzy-stronami-pwa-v24.4-writing';
 const base=self.registration.scope;
 const index=new URL('index.html',base).href;
 const core=[index,new URL('sync.js',base).href];
