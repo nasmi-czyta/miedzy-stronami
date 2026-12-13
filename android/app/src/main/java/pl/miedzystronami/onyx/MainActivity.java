@@ -20,12 +20,19 @@ public class MainActivity extends Activity {
     private WebView web;
     private DigitalInkRecognizer recognizer;
     private boolean busy;
+    private NativeInkPad nativePad;
     private byte[] pendingPng;
     private JavaScriptReplyProxy pngReply;
     private String pngId;
     private static final int PNG_REQUEST = 1001;
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        try {
+            if(android.os.Build.VERSION.SDK_INT>=30)
+                org.lsposed.hiddenapibypass.HiddenApiBypass.addHiddenApiExemptions("Landroid/onyx/","Landroid/view/View;","Landroid/view/Surface;","Landroid/view/SurfaceControl;");
+            com.onyx.android.sdk.utils.ResManager.init(getApplication());
+            com.onyx.android.sdk.rx.RxBaseAction.init(getApplication());
+        }catch(Throwable ignored){}
         web = new WebView(this);
         setContentView(web);
         WebSettings settings = web.getSettings();
@@ -36,6 +43,7 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
+        web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 return loader.shouldInterceptRequest(request.getUrl());
@@ -51,6 +59,12 @@ public class MainActivity extends Activity {
                     String raw=message.getData();
                     if (raw==null || raw.length()>4000000) return;
                     recognize(raw, reply);
+                });
+            WebViewCompat.addWebMessageListener(web, "OnyxPad", Collections.singleton(ORIGIN),
+                (view, message, origin, mainFrame, reply) -> {
+                    if(!mainFrame||!ORIGIN.equals(origin.toString()))return;
+                    String raw=message.getData();
+                    if(raw!=null&&raw.length()<8000000)openPad(raw,reply);
                 });
             WebViewCompat.addWebMessageListener(web, "OnyxPng", Collections.singleton(ORIGIN),
                 (view, message, origin, mainFrame, reply) -> {
@@ -71,6 +85,22 @@ public class MainActivity extends Activity {
             reply.postMessage(obj.toString());
         } catch(Exception ignored) {}
     }
+    private void openPad(String raw, JavaScriptReplyProxy reply) {
+        String id="";
+        try{
+            JSONObject request=new JSONObject(raw);id=request.getString("id");
+            if(nativePad!=null){send(reply,id,"error","Kartka jest już otwarta.");return;}
+            final String requestId=id;
+            nativePad=new NativeInkPad(this,request.optString("title","Kartka odręczna"),request.optJSONArray("strokes"),(action,points)->{
+                nativePad=null;
+                try{JSONObject payload=new JSONObject();payload.put("action",action);payload.put("strokes",points);send(reply,requestId,"result",payload.toString());}
+                catch(Exception e){send(reply,requestId,"error","Nie udało się przekazać kartki.");}
+            });
+            nativePad.show();
+        }catch(Throwable e){if(nativePad!=null){try{nativePad.dismiss();}catch(Throwable ignored){}nativePad=null;}send(reply,id,"error","Nie udało się otworzyć szybkiej kartki.");}
+    }
+    @Override protected void onPause(){if(nativePad!=null)nativePad.pause();super.onPause();}
+    @Override protected void onResume(){super.onResume();if(nativePad!=null)nativePad.resume();}
     private void savePng(String raw, JavaScriptReplyProxy reply) {
         String id="";
         try {
@@ -147,5 +177,5 @@ public class MainActivity extends Activity {
                 }).addOnFailureListener(e -> {busy=false;send(reply,requestId,"error","Nie udało się pobrać modelu. Sprawdź internet i wolne miejsce.");});
         } catch(Exception e){busy=false;send(reply,id,"error","Nie udało się odczytać kartki.");}
     }
-    @Override protected void onDestroy(){if(recognizer!=null)recognizer.close();if(web!=null)web.destroy();super.onDestroy();}
+    @Override protected void onDestroy(){if(nativePad!=null){nativePad.pause();nativePad.dismiss();nativePad=null;}if(recognizer!=null)recognizer.close();if(web!=null)web.destroy();super.onDestroy();}
 }
