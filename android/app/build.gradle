@@ -4,7 +4,7 @@ android {
     compileSdk 35
     defaultConfig {
         applicationId 'pl.miedzystronami.onyx'
-        minSdk 23
+        minSdk 24
         targetSdk 34
         versionCode 3
         versionName '24.9'
