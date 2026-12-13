@@ -11,7 +11,7 @@ import androidx.webkit.WebViewFeature;
 import androidx.webkit.JavaScriptReplyProxy;
 import com.google.mlkit.common.model.DownloadConditions;
 import com.google.mlkit.common.model.RemoteModelManager;
-import com.google.mlkit.vision.digitalink.*;
+import com.google.mlkit.vision.digitalink.recognition.*;
 import org.json.*;
 import java.util.Collections;
 
