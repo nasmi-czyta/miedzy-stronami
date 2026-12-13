@@ -3,7 +3,9 @@
 .write-methods{display:flex;flex-wrap:wrap;gap:6px;margin:-5px 0 12px}.write-methods button{font-size:12px;padding:5px 9px;background:#fffdf8;color:#526b52}.write-editor[hidden]{display:none!important}.write-editor{position:fixed;inset:0;z-index:1000;background:#f8f4eb;overflow:auto;overscroll-behavior:contain;padding:12px;display:flex;flex-direction:column;gap:8px}.write-editor-inner{width:min(100%,1000px);margin:0 auto;display:flex;flex-direction:column;gap:8px;min-height:100%}.write-editor h2{margin:4px 0}.write-editor p{margin:4px 0;font-size:14px}.write-editor textarea{flex:1;min-height:180px;resize:vertical;font-size:18px;line-height:1.75;background:#fffdf8;margin:0}.write-editor-actions{display:flex;flex-wrap:wrap;gap:8px}.write-editor-actions button{flex:1}.write-editor .write-help{border-left:3px solid #718469;padding:7px 10px;background:#fffdf8}.write-editor .write-help[hidden]{display:none}.write-editor-mode{display:flex;flex-wrap:wrap;gap:8px}.write-editor-mode button[aria-pressed=true]{background:#526b52;color:white}
 
 .ink-panel{display:flex;flex-direction:column;gap:8px}.ink-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ink-tools button{padding:7px 10px;font-size:14px}.ink-tools button[aria-pressed=true]{background:#526b52;color:white}.ink-tools label{display:flex;gap:5px;align-items:center;font-size:13px}.ink-tools input{width:auto;margin:0}.ink-paper{display:block;width:100%;height:auto;aspect-ratio:3/4;background:#fffdfa;border:1px solid #c9cdbf;border-radius:4px;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none;cursor:crosshair}.ink-status{min-height:1.4em}.ink-panel[hidden],#writeEditorBody[hidden]{display:none!important}.write-editor-inner{min-height:100%;height:auto}.write-editor{overscroll-behavior:contain}
-</style><main><small>TWÓJ OSOBISTY DZIENNIK LITERACKI</small><h1>Między Stronami</h1><p>Każda strona to spotkanie z innym światem.</p><section id="loginPanel"><h2>Twój prywatny dziennik</h2><form id="loginForm"><label>Adres e-mail<input name="email" type="email" autocomplete="username" required></label><label>Hasło<input name="password" type="password" autocomplete="current-password" required></label><button id="loginButton" class="primary">Zaloguj się</button></form><p id="loginMessage" role="status">Uruchamianie…</p><p class="muted">Logowanie zostaje zapamiętane na tym urządzeniu. Używaj zaufanego urządzenia; lokalna kopia nie jest szyfrowana.</p></section><section id="cloudBar" hidden><small>MIĘDZY STRONAMI 24.7 · TWOJE KONTO</small><p id="cloudStatus" role="status"></p><div class="row"><button id="cloudRefresh">Synchronizuj teraz</button><button id="cloudLogout">Wyloguj</button></div><div id="cloudConflict" hidden><p>Zmiany na obu urządzeniach. Pobierz obie kopie, zanim wybierzesz wersję. Nie ma automatycznego łączenia konfliktów.</p><div class="row"><button id="localCopy">Pobierz lokalną</button><button id="remoteCopy">Pobierz z chmury</button></div><div class="row"><button id="useLocal">Zachowaj lokalną w chmurze</button><button id="useRemote">Przywróć wersję z chmury</button></div></div></section><div id="journal" hidden><div id="stats" class="stats"></div><nav id="nav"></nav><div id="view"></div><footer>Dane zapisują się lokalnie i synchronizują po zalogowaniu. Regularnie eksportuj kopię zapasową w Ustawieniach.</footer><div id="writeEditor" class="write-editor" role="dialog" aria-modal="true" aria-labelledby="writeEditorTitle" hidden><div class="write-editor-inner"><h2 id="writeEditorTitle">Edytor tekstu</h2><div class="write-editor-mode"><button type="button" id="writeKeyboard" aria-pressed="true">⌨ Klawiatura</button><button type="button" id="writeOnyx" aria-pressed="false">✎ Rysik / ONYX</button></div><p id="writeHelp" class="write-help" hidden>Pisz bezpośrednio na kartce rysikiem. Jeśli urządzenie zgłasza rysik jako dotyk, pozostaw opcję „Tylko rysik” wyłączoną. W aplikacji Android rozpoznawanie odbywa się na urządzeniu; w przeglądarce zależy od jej obsługi. W razie braku obsługi pobierz kartkę jako obraz.</p><div id="inkPanel" class="ink-panel" hidden><div class="ink-tools"><button type="button" id="inkPen" aria-pressed="true">✎ Pióro</button><button type="button" id="inkEraser" aria-pressed="false">Gumka</button><button type="button" id="inkUndo">Cofnij</button><button type="button" id="inkClear">Wyczyść</button><label><input id="inkPenOnly" type="checkbox"> Tylko rysik</label></div><canvas id="inkPaper" class="ink-paper" width="1200" height="1600" aria-label="Kartka do pisania odręcznego" tabindex="0"></canvas><div class="ink-tools"><button type="button" class="primary" id="inkRecognize">Zamień na tekst</button><button type="button" id="inkDownload">Pobierz kartkę PNG</button></div><p id="inkStatus" class="ink-status muted" role="status">Pisz bezpośrednio na kartce. Możesz przewijać stronę poza kartką.</p></div><textarea id="writeEditorBody" aria-label="Edytowany tekst" lang="pl" spellcheck="true"></textarea><p class="muted">Przenieś tekst do formularza, a następnie zapisz wpis w zwykły sposób.</p><div class="write-editor-actions"><button type="button" id="writeEditorCancel">Anuluj</button><button type="button" class="primary" id="writeEditorApply">Przenieś tekst do formularza</button></div></div></div></div></main><script>
+
+body{font-size:18px}main{max-width:840px}h1{font-size:44px}label{font-size:16px}.muted,.danger{font-size:15px}footer{font-size:14px}.write-methods button{font-size:15px;padding:8px 12px}.write-editor textarea{font-size:22px;line-height:1.8}.write-editor p,.ink-tools button{font-size:16px}.ink-tools label{font-size:15px}.write-editor-actions button,.ink-tools button{min-height:44px}.ink-status{font-size:15px}#openNativePad{width:100%;font-size:18px;min-height:48px}#writeExportStatus:empty{display:none}
+</style><main><small>TWÓJ OSOBISTY DZIENNIK LITERACKI</small><h1>Między Stronami</h1><p>Każda strona to spotkanie z innym światem.</p><section id="loginPanel"><h2>Twój prywatny dziennik</h2><form id="loginForm"><label>Adres e-mail<input name="email" type="email" autocomplete="username" required></label><label>Hasło<input name="password" type="password" autocomplete="current-password" required></label><button id="loginButton" class="primary">Zaloguj się</button></form><p id="loginMessage" role="status">Uruchamianie…</p><p class="muted">Logowanie zostaje zapamiętane na tym urządzeniu. Używaj zaufanego urządzenia; lokalna kopia nie jest szyfrowana.</p></section><section id="cloudBar" hidden><small>MIĘDZY STRONAMI 24.9 · TWOJE KONTO</small><p id="cloudStatus" role="status"></p><div class="row"><button id="cloudRefresh">Synchronizuj teraz</button><button id="cloudLogout">Wyloguj</button></div><div id="cloudConflict" hidden><p>Zmiany na obu urządzeniach. Pobierz obie kopie, zanim wybierzesz wersję. Nie ma automatycznego łączenia konfliktów.</p><div class="row"><button id="localCopy">Pobierz lokalną</button><button id="remoteCopy">Pobierz z chmury</button></div><div class="row"><button id="useLocal">Zachowaj lokalną w chmurze</button><button id="useRemote">Przywróć wersję z chmury</button></div></div></section><div id="journal" hidden><div id="stats" class="stats"></div><nav id="nav"></nav><div id="view"></div><footer>Dane zapisują się lokalnie i synchronizują po zalogowaniu. Regularnie eksportuj kopię zapasową w Ustawieniach.</footer><div id="writeEditor" class="write-editor" role="dialog" aria-modal="true" aria-labelledby="writeEditorTitle" hidden><div class="write-editor-inner"><h2 id="writeEditorTitle">Edytor tekstu</h2><div class="write-editor-mode"><button type="button" id="writeKeyboard" aria-pressed="true">⌨ Klawiatura</button><button type="button" id="writeOnyx" aria-pressed="false">✎ Rysik / ONYX</button></div><p id="writeHelp" class="write-help" hidden>W aplikacji Android wybierz szybką kartkę BOOX. Zwykła kartka poniżej jest podglądem zapisanych kresek. Na komputerze możesz pisać bezpośrednio na kartce. W aplikacji Android rozpoznawanie odbywa się na urządzeniu; w przeglądarce zależy od jej obsługi. W razie braku obsługi pobierz kartkę jako obraz.</p><div id="inkPanel" class="ink-panel" hidden><button type="button" class="primary" id="openNativePad" hidden>Otwórz szybką kartkę BOOX</button><div class="ink-tools"><button type="button" id="inkPen" aria-pressed="true">✎ Pióro</button><button type="button" id="inkEraser" aria-pressed="false">Gumka</button><button type="button" id="inkUndo">Cofnij</button><button type="button" id="inkClear">Wyczyść</button><label><input id="inkPenOnly" type="checkbox"> Tylko rysik</label></div><canvas id="inkPaper" class="ink-paper" width="1200" height="1600" aria-label="Kartka do pisania odręcznego" tabindex="0"></canvas><div class="ink-tools"><button type="button" class="primary" id="inkRecognize">Zamień na tekst</button><button type="button" id="inkDownload">Pobierz kartkę PNG</button></div><p id="inkStatus" class="ink-status muted" role="status">Pisz bezpośrednio na kartce. Możesz przewijać stronę poza kartką.</p></div><textarea id="writeEditorBody" aria-label="Edytowany tekst" lang="pl" spellcheck="true"></textarea><p class="muted">Przenieś tekst do formularza, a następnie zapisz wpis w zwykły sposób.</p><p id="writeExportStatus" class="muted" role="status"></p><div class="write-editor-actions"><button type="button" id="writeEditorPng">Pobierz stronę PNG</button><button type="button" id="writeEditorCancel">Anuluj</button><button type="button" class="primary" id="writeEditorApply">Przenieś tekst do formularza</button></div></div></div></div></main><script>
 const $=id=>document.getElementById(id), today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}, key='miedzy-stronami-v1';let db={books:[],logs:[],notes:[]};try{db=JSON.parse(localStorage.getItem(key))||db}catch(e){}let tab='Dzisiaj',edit=null,selected=today()<'2026-12-13'?'2026-12-13':today(),month=new Date(selected+'T12:00:00'),challengeYear=new Date().getFullYear();const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2), book=id=>db.books.find(b=>b.id===id), title=id=>book(id)?.title||'Bez książki', save=()=>localChanged(), opts=(id='',optional=false)=>`${optional?'<option value="">Bez książki</option>':''}${db.books.map(b=>`<option value="${b.id}" ${id===b.id?'selected':''}>${esc(b.title)}${b.rootId?' · odczytanie '+b.cycle:''}</option>`).join('')}`, select=(arr,v)=>arr.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
 function rootId(b){return b.rootId||b.id}
 function cycles(b){return db.books.filter(x=>rootId(x)===rootId(b))}
@@ -101,7 +103,7 @@ function writing(v){writingInit();let y=writeMonth.getFullYear(),m=writeMonth.ge
 
 (function initWritingMethods(){
  const host=$('view'), panel=$('writeEditor'), area=$('writeEditorBody'), journal=$('journal'), nav=$('nav'), paper=$('inkPaper'), ctx=paper.getContext('2d',{alpha:false,desynchronized:true}), inkPanel=$('inkPanel'), status=$('inkStatus');
- let target=null, initial='', oldDraft=false, mode='keyboard', strokes=[], history=[], active=null, tool='pen', busyInk=false, sessionId=0, inputKind='stylus', exported=false;
+ let nativePadBusy=false, pngBusy=false;let target=null, initial='', oldDraft=false, mode='keyboard', strokes=[], history=[], active=null, tool='pen', busyInk=false, sessionId=0, inputKind='stylus', exported=false;
  const W=paper.width,H=paper.height;
  const say=t=>status.textContent=t;
  function base(){ctx.fillStyle='#fffdfa';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#d5d9d1';ctx.lineWidth=1.5;ctx.beginPath();for(let y=64;y<H;y+=64){ctx.moveTo(20,y);ctx.lineTo(W-20,y);}ctx.stroke();ctx.strokeStyle='#d8b8aa';ctx.beginPath();ctx.moveTo(60,0);ctx.lineTo(60,H);ctx.stroke();}
@@ -111,7 +113,7 @@ function writing(v){writingInit();let y=writeMonth.getFullYear(),m=writeMonth.ge
  function point(e){let r=active.rect;return {x:Math.max(0,Math.min(W,(e.clientX-r.left)*W/r.width)),y:Math.max(0,Math.min(H,(e.clientY-r.top)*H/r.height)),t:Math.max(0,Math.round(performance.now()-active.start))};}
  function dist(p,a,b){let dx=b.x-a.x,dy=b.y-a.y,k=dx||dy?Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy))):0;return Math.hypot(p.x-a.x-k*dx,p.y-a.y-k*dy);}
  function erase(p){const radius=24*W/(active?.rect.width||paper.getBoundingClientRect().width);const next=strokes.filter(st=>!st.some((q,i)=>dist(p,q,st[Math.max(0,i-1)])<radius));if(next.length!==strokes.length){strokes=next;redraw();}}
- function begin(e){if(!target||mode!=='onyx'||busyInk||active||!ctx)return;if(e.pointerType==='touch'&&$('inkPenOnly').checked)return;if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();active={id:e.pointerId,start:performance.now(),rect:paper.getBoundingClientRect(),erase:tool==='erase'||e.button===5||Boolean(e.buttons&32),points:[]};inputKind=e.pointerType==='pen'?'stylus':e.pointerType==='mouse'?'mouse':'touch';checkpoint();try{paper.setPointerCapture(e.pointerId)}catch{}let p=point(e);if(active.erase)erase(p);else{active.points.push(p);mark(p);}}
+ function begin(e){if(!target||mode!=='onyx'||busyInk||nativePadBusy||active||!ctx)return;if(e.pointerType==='touch'&&$('inkPenOnly').checked)return;if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();active={id:e.pointerId,start:performance.now(),rect:paper.getBoundingClientRect(),erase:tool==='erase'||e.button===5||Boolean(e.buttons&32),points:[]};inputKind=e.pointerType==='pen'?'stylus':e.pointerType==='mouse'?'mouse':'touch';checkpoint();try{paper.setPointerCapture(e.pointerId)}catch{}let p=point(e);if(active.erase)erase(p);else{active.points.push(p);mark(p);}}
  function move(e){if(!active||active.id!==e.pointerId)return;e.preventDefault();const events=e.getCoalescedEvents?.()||[];const samples=events.length?events:[e];if(active.erase){for(const sample of samples)erase(point(sample));return;}ctx.strokeStyle='#303830';ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();const prev=active.points[active.points.length-1];ctx.moveTo(prev.x,prev.y);let added=false;for(const sample of samples){const p=point(sample),last=active.points[active.points.length-1];if(p.x===last.x&&p.y===last.y)continue;active.points.push(p);ctx.lineTo(p.x,p.y);added=true;}if(added)ctx.stroke();}
  function finish(e){if(!active||active.id!==e.pointerId)return;if(e.type==='pointerup')move(e);if(!active.erase&&active.points.length)strokes.push(active.points);active=null;try{paper.releasePointerCapture(e.pointerId)}catch{}}
  paper.addEventListener('pointerdown',begin);paper.addEventListener('onpointerrawupdate' in paper?'pointerrawupdate':'pointermove',move);for(const n of ['pointerup','pointercancel','lostpointercapture'])paper.addEventListener(n,finish);paper.addEventListener('contextmenu',e=>e.preventDefault());
@@ -119,8 +121,66 @@ function writing(v){writingInit();let y=writeMonth.getFullYear(),m=writeMonth.ge
  $('inkPen').onclick=()=>setTool('pen');$('inkEraser').onclick=()=>setTool('erase');
  $('inkUndo').onclick=()=>{if(!active&&!busyInk&&history.length){strokes=history.pop();exported=false;redraw();}};
  $('inkClear').onclick=()=>{if(strokes.length&&!busyInk&&!active&&confirm('Wyczyścić kartkę?')){checkpoint();strokes=[];redraw();}};
- $('inkDownload').onclick=()=>{if(!strokes.length||active||busyInk){say('Najpierw zapisz coś na kartce.');return;}const id=sessionId;paper.toBlob(blob=>{if(!blob||id!==sessionId)return;let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='miedzy-stronami-kartka-'+today()+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);exported=true;say('Rozpoczęto pobieranie obrazu kartki. Sprawdź pobrane pliki.');},'image/png');};
- function setMode(m){if(busyInk||active)return;mode=m;$('writeKeyboard').setAttribute('aria-pressed',String(m==='keyboard'));$('writeOnyx').setAttribute('aria-pressed',String(m==='onyx'));$('writeHelp').hidden=m!=='onyx';inkPanel.hidden=m!=='onyx';area.hidden=m==='onyx';if(m==='keyboard'){area.focus();}else{area.blur();redraw();panel.scrollTop=0;}}
+ 
+ function exportMessage(t){say(t);$('writeExportStatus').textContent=t;}
+ function downloadCanvasPng(c,name){
+  if(window.OnyxPng&&typeof window.OnyxPng.postMessage==='function'){
+   if(pngBusy)return;pngBusy=true;const id='png-'+Date.now();const current=sessionId;
+   const stop=()=>{clearTimeout(timer);pngBusy=false;window.OnyxPng.onmessage=null;};
+   const timer=setTimeout(()=>{stop();exportMessage('Nie potwierdzono zapisu PNG.');},180000);
+   window.OnyxPng.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m.id!==id)return;stop();if(m.type==='result'&&current===sessionId)exported=true;exportMessage(m.value||'Zakończono zapis.');};
+   try{window.OnyxPng.postMessage(JSON.stringify({id,name,data:c.toDataURL('image/png')}));}catch(e){stop();exportMessage('Nie udało się przygotować PNG.');}return;
+  }
+  c.toBlob(blob=>{if(!blob){exportMessage('Nie udało się przygotować PNG.');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);exportMessage('Rozpoczęto pobieranie PNG.');},'image/png');
+ }
+ function wrapLines(cx,value,maxWidth){
+  const lines=[];
+  for(const para of value.split(/\r?\n/)){
+   let line='';
+   for(const word of para.split(/\s+/).filter(Boolean)){
+    const test=line?line+' '+word:word;
+    if(cx.measureText(test).width<=maxWidth){line=test;continue;}
+    if(line){lines.push(line);line='';}
+    for(const ch of word){if(line&&cx.measureText(line+ch).width>maxWidth){lines.push(line);line='';}line+=ch;}
+   }
+   lines.push(line);
+  }
+  return lines;
+ }
+ function exportCurrentPagePng(){
+  if(!target||active||busyInk||nativePadBusy||pngBusy)return;
+  const name='miedzy-stronami-'+today()+'.png', heading=$('writeEditorTitle').textContent||'Między Stronami';
+  const c=document.createElement('canvas'),cx=c.getContext('2d',{alpha:false});
+  if(mode==='onyx'){
+   if(!strokes.length){exportMessage('Najpierw napisz coś na kartce.');return;}
+   c.width=W+80;c.height=H+155;cx.fillStyle='#fffdfa';cx.fillRect(0,0,c.width,c.height);cx.fillStyle='#303830';cx.font='bold 34px Georgia, serif';cx.fillText(heading,40,52,c.width-80);cx.font='23px sans-serif';cx.fillText('Między Stronami · '+today(),40,88);cx.drawImage(paper,40,115);downloadCanvasPng(c,name);return;
+  }
+  const value=area.value;if(!value.trim()){exportMessage('Najpierw wpisz tekst.');return;}
+  c.width=1400;const margin=90,maxWidth=1220,lineHeight=48;cx.font='34px sans-serif';
+  const lines=wrapLines(cx,value,maxWidth);
+  if(lines.length>180){exportMessage('Tekst jest za długi na jeden PNG. Podziel go na krótsze fragmenty.');return;}
+  c.height=Math.max(1000,220+lines.length*lineHeight);cx.fillStyle='#fffdfa';cx.fillRect(0,0,c.width,c.height);cx.fillStyle='#303830';cx.font='bold 42px Georgia, serif';cx.fillText(heading,margin,75,maxWidth);cx.fillStyle='#687264';cx.font='24px sans-serif';cx.fillText('Między Stronami · '+today(),margin,120);cx.font='34px sans-serif';cx.fillStyle='#303830';lines.forEach((l,i)=>cx.fillText(l,margin,180+i*lineHeight,maxWidth));downloadCanvasPng(c,name);
+ }
+ $('inkDownload').onclick=exportCurrentPagePng;
+ function openNativePad(){
+  if(!target||mode!=='onyx'||nativePadBusy||busyInk||pngBusy||!window.OnyxPad||typeof window.OnyxPad.postMessage!=='function')return;
+  const id='pad-'+Date.now(),current=sessionId;
+  const body=JSON.stringify({id,title:$('writeEditorTitle').textContent,strokes});
+  if(body.length>=7500000){exportMessage('Kartka jest za długa. Najpierw zamień ją na tekst.');return;}
+  nativePadBusy=true;$('openNativePad').disabled=true;
+  const stop=()=>{nativePadBusy=false;$('openNativePad').disabled=false;window.OnyxPad.onmessage=null;};
+  window.OnyxPad.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m.id!==id)return;stop();
+   if(current!==sessionId||!target)return;
+   if(m.type!=='result'){exportMessage(m.value||'Nie udało się otworzyć szybkiej kartki.');paper.style.pointerEvents='';return;}
+   let payload;try{payload=JSON.parse(m.value);if(!Array.isArray(payload.strokes))throw Error();}catch(e){exportMessage('Nie udało się odczytać kartki.');return;}
+   strokes=payload.strokes;history=[];exported=false;redraw();say('Kartka gotowa. Możesz kontynuować pisanie lub zamienić ją na tekst.');
+   if(payload.action==='convert')$('inkRecognize').click();
+   else if(payload.action==='png')exportCurrentPagePng();
+  };
+  try{window.OnyxPad.postMessage(body);}catch(e){stop();paper.style.pointerEvents='';exportMessage('Nie udało się uruchomić szybkiej kartki.');}
+ }
+
+ function setMode(m){if(busyInk||nativePadBusy||active)return;mode=m;$('writeKeyboard').setAttribute('aria-pressed',String(m==='keyboard'));$('writeOnyx').setAttribute('aria-pressed',String(m==='onyx'));$('writeHelp').hidden=m!=='onyx';inkPanel.hidden=m!=='onyx';area.hidden=m==='onyx';if(m==='keyboard'){area.focus();}else{area.blur();redraw();panel.scrollTop=0;const native=!!window.OnyxPad;$('openNativePad').hidden=!native;paper.style.pointerEvents=native?'none':'';if(native)openNativePad();}}
  $('inkRecognize').onclick=async()=>{if(!strokes.length||active||busyInk){say('Najpierw napisz tekst na kartce.');return;}
  if(window.OnyxInk && typeof window.OnyxInk.postMessage==='function'){
  busyInk=true;const id=sessionId,b=$('inkRecognize'),requestId=String(Date.now())+'-'+id;b.disabled=true;say('Uruchamianie rozpoznawania na ONYX-ie…');
@@ -135,7 +195,7 @@ function writing(v){writingInit();let y=writeMonth.getFullYear(),m=writeMonth.ge
  catch(e){if(id===sessionId)say('Nie udało się rozpoznać polskiego pisma na tym urządzeniu. Zachowaj kartkę jako PNG.');}
  finally{try{drawing?.clear();recognizer?.finish();}catch{}if(id===sessionId){busyInk=false;b.disabled=false;}}};
  function closeEditor(apply){
-  if(!target||busyInk||active)return;
+  if(!target||busyInk||nativePadBusy||pngBusy||active)return;
   const field=target,value=area.value,changed=value!==initial;
   if(strokes.length&&!confirm(exported?'Na kartce pozostało nierozpoznane pismo. Zamknąć kartkę?':'Na kartce pozostało niezapisane pismo. Zamknąć i odrzucić kartkę?'))return;
   if(!apply&&changed&&!confirm('Odrzucić zmiany tekstu?'))return;
@@ -147,7 +207,7 @@ function writing(v){writingInit();let y=writeMonth.getFullYear(),m=writeMonth.ge
  }
  function openEditor(field,m){
   if(target||journal.hidden)return;
-  target=field;initial=field.value;oldDraft=draft;draft=true;sessionId++;strokes=[];history=[];active=null;exported=false;setTool('pen');
+  target=field;initial=field.value;oldDraft=draft;draft=true;$('writeExportStatus').textContent='';sessionId++;strokes=[];history=[];active=null;exported=false;setTool('pen');
   const lab=field.labels?.[0]?.textContent?.trim()||field.getAttribute('aria-label')||field.placeholder||'Tekst';
   $('writeEditorTitle').textContent=lab.length>100?'Edytor tekstu':lab;area.value=initial;area.rows=field.tagName==='INPUT'?3:12;
   panel.hidden=false;host.inert=true;nav.inert=true;say('Pisz bezpośrednio na kartce. Przewijaj poza jej powierzchnią.');setMode(m);
@@ -161,7 +221,7 @@ function writing(v){writingInit();let y=writeMonth.getFullYear(),m=writeMonth.ge
   }
  }
  $('writeKeyboard').onclick=()=>setMode('keyboard');$('writeOnyx').onclick=()=>setMode('onyx');
- $('writeEditorCancel').onclick=()=>closeEditor(false);$('writeEditorApply').onclick=()=>closeEditor(true);
+ $('writeEditorPng').onclick=()=>exportCurrentPagePng();$('openNativePad').onclick=()=>openNativePad();$('writeEditorCancel').onclick=()=>closeEditor(false);$('writeEditorApply').onclick=()=>closeEditor(true);
  panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeEditor(false);}});
  new MutationObserver(decorate).observe(host,{childList:true,subtree:true});decorate();
  new MutationObserver(()=>{if(journal.hidden&&target){panel.hidden=true;host.inert=false;nav.inert=false;target=null;area.value='';initial='';strokes=[];history=[];active=null;sessionId++;busyInk=false;$('inkRecognize').disabled=false;}}).observe(journal,{attributes:true,attributeFilter:['hidden']});
