@@ -6,13 +6,14 @@ android {
         applicationId 'pl.miedzystronami.onyx'
         minSdk 23
         targetSdk 34
-        versionCode 1
-        versionName '1.0-test'
+        versionCode 3
+        versionName '24.9'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+    packaging { resources { excludes += ['META-INF/DEPENDENCIES','META-INF/LICENSE','META-INF/LICENSE.txt','META-INF/NOTICE','META-INF/NOTICE.txt','META-INF/ASL2.0'] }; jniLibs { pickFirsts += ['lib/*/libc++_shared.so'] } }
     sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/journalAssets'))
 }
 def journalAssets = tasks.register('copyJournalAssets', Copy) {
@@ -24,5 +25,7 @@ def journalAssets = tasks.register('copyJournalAssets', Copy) {
 tasks.named('preBuild').configure { dependsOn journalAssets }
 dependencies {
     implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'com.onyx.android.sdk:onyxsdk-pen:1.5.4'
+    implementation 'org.lsposed.hiddenapibypass:hiddenapibypass:4.3'
     implementation 'com.google.mlkit:digital-ink-recognition:19.0.0'
 }
