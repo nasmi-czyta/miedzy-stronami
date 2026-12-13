@@ -20,6 +20,10 @@ public class MainActivity extends Activity {
     private WebView web;
     private DigitalInkRecognizer recognizer;
     private boolean busy;
+    private byte[] pendingPng;
+    private JavaScriptReplyProxy pngReply;
+    private String pngId;
+    private static final int PNG_REQUEST = 1001;
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         web = new WebView(this);
@@ -48,6 +52,13 @@ public class MainActivity extends Activity {
                     if (raw==null || raw.length()>4000000) return;
                     recognize(raw, reply);
                 });
+            WebViewCompat.addWebMessageListener(web, "OnyxPng", Collections.singleton(ORIGIN),
+                (view, message, origin, mainFrame, reply) -> {
+                    if (!mainFrame || !ORIGIN.equals(origin.toString())) return;
+                    String raw=message.getData();
+                    if(raw==null || raw.length()>16000000) return;
+                    savePng(raw, reply);
+                });
         } else {
             Toast.makeText(this,"Zaktualizuj Android System WebView, aby rozpoznawać pismo.",Toast.LENGTH_LONG).show();
         }
@@ -59,6 +70,36 @@ public class MainActivity extends Activity {
             obj.put("id",id);obj.put("type",type);obj.put("value",value);
             reply.postMessage(obj.toString());
         } catch(Exception ignored) {}
+    }
+    private void savePng(String raw, JavaScriptReplyProxy reply) {
+        String id="";
+        try {
+            JSONObject obj=new JSONObject(raw);id=obj.getString("id");
+            if(pendingPng!=null){send(reply,id,"error","Zapis pliku już trwa.");return;}
+            String data=obj.getString("data");
+            if(!data.startsWith("data:image/png;base64,"))throw new IllegalArgumentException();
+            byte[] bytes=android.util.Base64.decode(data.substring(22),android.util.Base64.DEFAULT);
+            if(bytes.length<8 || bytes.length>12000000 || bytes[0]!=(byte)137 || bytes[1]!=80 || bytes[2]!=78 || bytes[3]!=71)throw new IllegalArgumentException();
+            pendingPng=bytes;pngReply=reply;pngId=id;
+            android.content.Intent intent=new android.content.Intent(android.content.Intent.ACTION_CREATE_DOCUMENT);
+            intent.addCategory(android.content.Intent.CATEGORY_OPENABLE);
+            intent.setType("image/png");
+            String name=obj.optString("name","miedzy-stronami.png").replaceAll("[^a-zA-Z0-9._-]","_");
+            intent.putExtra(android.content.Intent.EXTRA_TITLE,name);
+            startActivityForResult(intent,PNG_REQUEST);
+        }catch(Exception e){pendingPng=null;pngReply=null;send(reply,id,"error","Nie udało się otworzyć zapisu PNG.");}
+    }
+    @Override protected void onActivityResult(int requestCode,int resultCode,android.content.Intent data){
+        super.onActivityResult(requestCode,resultCode,data);
+        if(requestCode!=PNG_REQUEST || pendingPng==null)return;
+        byte[] bytes=pendingPng;JavaScriptReplyProxy reply=pngReply;String id=pngId;
+        pendingPng=null;pngReply=null;pngId=null;
+        if(resultCode!=RESULT_OK || data==null || data.getData()==null){send(reply,id,"error","Anulowano zapis PNG.");return;}
+        try(java.io.OutputStream out=getContentResolver().openOutputStream(data.getData(),"w")){
+            if(out==null)throw new java.io.IOException();
+            out.write(bytes);out.flush();
+            send(reply,id,"result","Zapisano plik PNG.");
+        }catch(Exception e){send(reply,id,"error","Nie udało się zapisać pliku PNG.");}
     }
     private void recognize(String raw, JavaScriptReplyProxy reply) {
         String id="";
