@@ -26,7 +26,7 @@ final class NativeInkPad extends Dialog {
     private final ArrayList<ArrayList<P>> strokes=new ArrayList<>();
     private final ArrayList<ArrayList<ArrayList<P>>> undo=new ArrayList<>();
     private final SharedPreferences prefs;
-    private final Paper paper;
+    private Paper paper;
     private TextView status;
     private Button hardwareButton,penButton,eraseButton;
     private TouchHelper helper;
